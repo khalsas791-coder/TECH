@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════ */
+/*  GLOBAL BASE                           */
+/* ═══════════════════════════════════════ */
+:root {
+  font-family: 'Inter', 'Space Grotesk', system-ui, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  background-color: #0a0a0c;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0a0a0c;
+  color: white;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+}
+
+/* ═══════════════════════════════════════ */
+/*  GLASSMORPHISM                         */
+/* ═══════════════════════════════════════ */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+.glass-morphism {
+  background: rgba(14, 14, 20, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ═══════════════════════════════════════ */
+/*  GLOW EFFECTS                          */
+/* ═══════════════════════════════════════ */
+.glow-hover {
+  transition: all 0.3s ease;
+}
+
+.glow-hover:hover {
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.35);
+  border-color: rgba(59, 130, 246, 0.6);
+  transform: translateY(-4px);
+}
+
+.neon-text {
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.6), 0 0 25px rgba(59, 130, 246, 0.3);
+}
+
+.neon-border {
+  border: 1px solid rgba(59, 130, 246, 0.5);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.2), inset 0 0 15px rgba(59, 130, 246, 0.05);
+}
+
+.shadow-glow {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
+}
+
+/* ═══════════════════════════════════════ */
+/*  ANIMATED GRADIENT BORDER              */
+/* ═══════════════════════════════════════ */
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.5), rgba(168, 85, 247, 0.3), rgba(34, 211, 238, 0.2));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════ */
+/*  SCROLLBAR                             */
+/* ═══════════════════════════════════════ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.3);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.6);
+}
+
+/* ═══════════════════════════════════════ */
+/*  PARTICLE BACKGROUND                   */
+/* ═══════════════════════════════════════ */
+.particle-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════ */
+/*  REVEAL ANIMATIONS                     */
+/* ═══════════════════════════════════════ */
+.reveal-text {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.reveal-text span {
+  display: inline-block;
+}
+
+/* ═══════════════════════════════════════ */
+/*  PERSPECTIVE FOR 3D ANIMATIONS         */
+/* ═══════════════════════════════════════ */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* ═══════════════════════════════════════ */
+/*  MAGNETIC BUTTON BASE                  */
+/* ═══════════════════════════════════════ */
+.magnetic-btn {
+  transition: transform 0.15s ease-out;
+  will-change: transform;
+}
+
+/* ═══════════════════════════════════════ */
+/*  LOADING SHIMMER                       */
+/* ═══════════════════════════════════════ */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+.shimmer {
+  animation: shimmer 2s infinite linear;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.03) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 1000px 100%;
+}
+
+/* ═══════════════════════════════════════ */
+/*  SELECTION HIGHLIGHT                   */
+/* ═══════════════════════════════════════ */
+::selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: white;
+}
+
+/* ═══════════════════════════════════════ */
+/*  ACCORDION HEIGHT ANIMATION            */
+/* ═══════════════════════════════════════ */
+.accordion-content {
+  overflow: hidden;
+  transition: height 0.4s ease, opacity 0.3s ease;
+}
+
+/* ═══════════════════════════════════════ */
+/*  FOCUS STYLES                          */
+/* ═══════════════════════════════════════ */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid rgba(59, 130, 246, 0.7);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ═══════════════════════════════════════ */
+/*  GRID PATTERN OVERLAY                  */
+/* ═══════════════════════════════════════ */
+.grid-overlay {
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
